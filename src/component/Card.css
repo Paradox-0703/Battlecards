@@ -1,0 +1,311 @@
+/* ─── Fonts ─────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Rajdhani:wght@300;400;500;600&display=swap');
+
+/* ─── Card shell ────────────────────────────────────────── */
+.sl-card {
+  position: relative;
+  width: 240px;
+  height: 380px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  font-family: 'Rajdhani', sans-serif;
+  transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+              box-shadow 0.45s ease;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.sl-card:hover {
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(130, 170, 255, 0.22),
+    0 0 48px rgba(80, 120, 255, 0.12);
+}
+
+/* ─── Background image ──────────────────────────────────── */
+.sl-card-bg {
+  position: absolute;
+  inset: 0;
+  background-color: #090b18;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  filter: saturate(0.85) brightness(0.68);
+  transition: filter 0.45s ease, transform 0.45s ease;
+}
+
+.sl-card:hover .sl-card-bg {
+  filter: saturate(1.05) brightness(0.82);
+  transform: scale(1.05);
+}
+
+/* ─── Gradient overlay ──────────────────────────────────── */
+.sl-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 8, 20, 0.05)  0%,
+    rgba(5, 8, 20, 0.00) 30%,
+    rgba(5, 8, 20, 0.60) 58%,
+    rgba(5, 8, 20, 0.97) 100%
+  );
+}
+
+/* ─── Shimmer sweep ─────────────────────────────────────── */
+.sl-card-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 25%,
+    rgba(200, 210, 255, 0.045) 50%,
+    transparent 75%
+  );
+  background-size: 200% 200%;
+  animation: sl-shimmer 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sl-shimmer {
+  0%   { background-position: 200% 200%; }
+  50%  { background-position: 0% 0%; }
+  100% { background-position: 200% 200%; }
+}
+
+/* ─── Inset border ──────────────────────────────────────── */
+.sl-card-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ─── Card number (top-left) ────────────────────────────── */
+.sl-card-number {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.18);
+  letter-spacing: 1.5px;
+  z-index: 5;
+}
+
+/* ─── Rank badge (top-right) ────────────────────────────── */
+.sl-rank-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  z-index: 5;
+}
+
+.rank-marshall {
+  background: rgba(200, 160, 55, 0.15);
+  color: #e8c94a;
+  border: 1px solid rgba(200, 160, 55, 0.38);
+  box-shadow: 0 0 14px rgba(200, 160, 55, 0.12);
+}
+
+.rank-knight {
+  background: rgba(80, 160, 220, 0.15);
+  color: #70b8f0;
+  border: 1px solid rgba(80, 160, 220, 0.35);
+}
+
+.rank-unknown {
+  background: rgba(120, 120, 160, 0.15);
+  color: #9898b8;
+  border: 1px solid rgba(120, 120, 160, 0.30);
+}
+
+/* ─── Bottom content area ───────────────────────────────── */
+.sl-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 18px 18px;
+  z-index: 5;
+}
+
+.sl-class-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+  background: rgba(80, 50, 200, 0.20);
+  color: rgba(170, 150, 255, 0.85);
+  border: 1px solid rgba(100, 70, 220, 0.22);
+}
+
+.sl-name {
+  font-family: 'Cinzel', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #f0f2ff;
+  letter-spacing: 3px;
+  line-height: 1;
+  margin: 0 0 4px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+
+.sl-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(155, 165, 210, 0.80);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin: 0 0 13px;
+}
+
+.sl-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  margin-bottom: 12px;
+}
+
+/* ─── Stat bars ─────────────────────────────────────────── */
+.sl-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.sl-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sl-stat-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: rgba(140, 150, 200, 0.65);
+  width: 28px;
+  text-transform: uppercase;
+}
+
+.sl-stat-bar-track {
+  flex: 1;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sl-stat-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bar-str { background: linear-gradient(90deg, #c84040, #ff8050); }
+.bar-agi { background: linear-gradient(90deg, #3070d0, #60c0ff); }
+.bar-int { background: linear-gradient(90deg, #6030c0, #b060ff); }
+
+.sl-stat-val {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(200, 210, 255, 0.55);
+  width: 22px;
+  text-align: right;
+}
+
+/* ─── Mana row ──────────────────────────────────────────── */
+.sl-mana-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sl-mana-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: rgba(140, 150, 200, 0.65);
+  text-transform: uppercase;
+}
+
+.sl-infinity {
+  font-size: 20px;
+  line-height: 1;
+  color: #4a80ff;
+  filter: drop-shadow(0 0 6px rgba(74, 128, 255, 0.75));
+  animation: sl-mana-pulse 2.8s ease-in-out infinite;
+}
+
+.sl-mana-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(160, 180, 255, 0.75);
+}
+
+@keyframes sl-mana-pulse {
+  0%, 100% {
+    opacity: 0.65;
+    filter: drop-shadow(0 0 4px rgba(74, 128, 255, 0.45));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(74, 128, 255, 0.95));
+  }
+}
+
+/* ─── Empty card ────────────────────────────────────────── */
+.sl-empty-card .sl-card-bg {
+  background: #08091a;
+}
+
+.sl-empty-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -65%);
+  font-size: 52px;
+  color: rgba(70, 90, 160, 0.22);
+  animation: sl-float 4s ease-in-out infinite;
+}
+
+@keyframes sl-float {
+  0%, 100% { transform: translate(-50%, -65%); }
+  50%       { transform: translate(-50%, -72%); }
+}
+
+.sl-empty-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 25%);
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(90, 110, 180, 0.30);
+  letter-spacing: 3.5px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
